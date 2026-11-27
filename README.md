@@ -2,10 +2,10 @@
 
 A market review of copper prices from January 2022 to September 2026. It covers 57 months of public price data, analysed in **Python** and **Excel** against supply, demand and macroeconomic drivers. The result is a one-page market review with key insights and a short outlook.
 
-📄 **One-page review:** [PDF](docs/Copper_Market_Review.pdf) · [Web version](index.html)
+📄 **One-page review:** [PDF](Copper_Market_Review.pdf) · [Web version](https://esyasukri7.github.io/copper-price-trend/)
 📊 **Workbook:** [Copper_Price_Trend_Review_2022_2026.xlsx](Copper_Price_Trend_Review_2022_2026.xlsx)
 
-![Copper price](charts/01_copper_price.png)
+![Copper price](01_copper_price.png)
 
 ## Key findings
 
@@ -24,19 +24,18 @@ A market review of copper prices from January 2022 to September 2026. It covers 
 - **Policy:** the threat of a US Section 232 tariff pulled stocks into the US. As tariff odds faded in November 2026, prices fell about 20% from the September peak.
 - **Outlook:** prices are likely to stay high but volatile. Published 2027 forecasts range from about $12,900 to $15,400/t. ICSG forecasts a refined surplus of about 104 kt in 2026 and about 368 kt in 2027.
 
-![Copper vs aluminium vs USD](charts/02_indexed_drivers.png)
+![Copper vs aluminium vs USD](02_indexed_drivers.png)
 
 ## Repository contents
 
 ```
 ├── copper_analysis.py                        # analysis: stats, phases, charts, Excel workbook
-├── data/
-│   ├── monthly_raw.csv                       # copper, aluminium, USD index, fed funds (monthly)
-│   ├── driver_timeline.csv                   # dated supply/demand/macro events with sources
-│   └── summary_stats.json                    # output statistics
-├── charts/                                   # PNG charts produced by the script
+├── monthly_raw.csv                           # copper, aluminium, USD index, fed funds (monthly)
+├── driver_timeline.csv                       # dated supply/demand/macro events with sources
+├── summary_stats.json                        # output statistics
+├── 01_copper_price.png ... 05_rates.png      # charts produced by the script
 ├── Copper_Price_Trend_Review_2022_2026.xlsx  # Data, Analysis, Drivers, Charts sheets (live formulas)
-├── docs/Copper_Market_Review.pdf             # one-page market review
+├── Copper_Market_Review.pdf                  # one-page market review
 ├── index.html                                # web version of the review (GitHub Pages)
 └── requirements.txt
 ```
@@ -48,7 +47,7 @@ pip install -r requirements.txt
 python copper_analysis.py
 ```
 
-The script reads `data/monthly_raw.csv`, prints summary statistics, and writes the charts to `charts/` and the Excel workbook to the project folder.
+The script reads `monthly_raw.csv`, prints summary statistics, and writes the charts and the Excel workbook to the same folder.
 
 ## Method
 

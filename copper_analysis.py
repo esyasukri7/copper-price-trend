@@ -1,7 +1,7 @@
 """
 Copper Price Trend Review, Jan 2022 to Sep 2026
 ------------------------------------------------
-Reads monthly public data (data/monthly_raw.csv), computes trend statistics,
+Reads monthly public data (monthly_raw.csv), computes trend statistics,
 tests the price against macro drivers, saves charts and an Excel workbook.
 
 Sources (all monthly averages, downloaded from FRED, St. Louis Fed):
@@ -23,8 +23,8 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
 ROOT = Path(__file__).parent
-DATA = ROOT / "data"
-CHARTS = ROOT / "charts"
+DATA = ROOT
+CHARTS = ROOT
 CHARTS.mkdir(exist_ok=True)
 
 COPPER, USD, ALU = "#f47230", "#257de0", "#00b894"
