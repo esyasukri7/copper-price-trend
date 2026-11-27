@@ -1,0 +1,23 @@
+{
+  "first_month": "Jan 2022",
+  "first_price": 9782,
+  "last_month": "Sep 2026",
+  "last_price": 14473,
+  "total_change_pct": 48.0,
+  "cagr_pct": 8.8,
+  "low_month": "Jul 2022",
+  "low_price": 7545,
+  "high_month": "Sep 2026",
+  "high_price": 14473,
+  "max_drawdown_pct": -26.3,
+  "max_drawdown_window": "Mar 2022 to Jul 2022",
+  "annualised_vol_pct": 16.6,
+  "yoy_latest_pct": 44.8,
+  "corr_returns_cu_usd": -0.53,
+  "beta_cu_to_usd": -2.08,
+  "corr_returns_cu_alu": 0.62,
+  "corr_level_cu_fedfunds_2022_24": -0.31,
+  "corr_level_cu_fedfunds_2025_26": -0.94,
+  "cu_al_ratio_start": 3.25,
+  "cu_al_ratio_end": 4.41
+}

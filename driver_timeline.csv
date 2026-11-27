@@ -1,0 +1,17 @@
+month,driver,event,source
+2022-03,Macro,"Russia-Ukraine war; copper monthly average peaks at ~$10,230/t",FRED PCOPPUSDM
+2022-03,Macro,Fed starts hiking (fed funds 0.08% in Feb 2022 to 5.33% by Aug 2023),FRED FEDFUNDS
+2022-04,Demand,Shanghai lockdowns hit Chinese activity; copper falls 26% Mar-Jul 2022,FRED PCOPPUSDM; press reports
+2022-10,Macro,Broad US dollar index peaks at 127.5 (monthly avg),FRED DTWEXBGS
+2023-11,Supply,Cobre Panama mine ordered closed after court ruling,"Press reports (Reuters, Mining.com)"
+2024-05,Supply/Market,"Comex short squeeze; monthly average tops $10,100/t",FRED PCOPPUSDM
+2024-09,Macro,Fed begins cutting rates,FRED FEDFUNDS
+2025-05,Supply,Kamoa-Kakula (DRC) seismic event cuts output,Mining.com 2026 outlook
+2025-09,Supply,Grasberg (Indonesia) mud rush; with Kamoa-Kakula removes ~600kt of 2026 mine supply (~2.5%),Scrapmonster 23 Sep 2026 (Sprott est.)
+2025-12,Market,"LME up almost 40% in 2025, biggest annual gain since 2009",Mining.com 2026 outlook
+2026-01,Policy,US tariff threat pulls metal into US: 730-830kt 'trapped' in US by Oct 2025,Mining.com 2026 outlook
+2026-08,Supply,"Global mine output -0.9% Jan-Aug 2026; Indonesia concentrate -29%, DRC -26%",copper.com.au brief 12 Nov 2026 (ICSG data)
+2026-09,Market,"Record highs: Comex ~$6.83/lb (23 Sep), LME 3M near $14,900/t",Scrapmonster; investingLive 24 Nov 2026
+2026-10,Balance,"ICSG forecasts refined surplus ~104kt (2026), ~368kt (2027)",Mining Weekly 15 Oct 2026
+2026-11,Policy/Macro,"Tariff odds fade after 3 Nov elections; hot CPI, Fed hike pricing; LME ~$11,860/t on 24 Nov, ~20% off peak",copper.com.au; investingLive 24 Nov 2026
+2026-11,Demand,"China: SHFE stocks lowest since Jan 2024, Yangshan premium at records",copper.com.au; investingLive
