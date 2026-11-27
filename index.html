@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copper Market Review 2022–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, one-page market note: header, KPI strip, main chart, insights | outlook, sources */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#1b1f1e; --muted:#5d6663; --line:#dde2df; --grid:#e8ebe9; --axis:#c3c9c6;
+  --copper:#c4581f; --copper-soft:#f3dccd; --patina:#1f7a6b; --usd:#257de0; --down:#2370cd; --up:#c4581f;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111514; --surface:#181d1c; --fg:#e8ecea; --muted:#9aa5a1; --line:#2b3331; --grid:#262d2b; --axis:#454e4b;
+  --copper:#e8783e; --copper-soft:#3a2418; --patina:#4fb8a5; --usd:#338ced; --down:#519ced; --up:#e8783e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111514; --surface:#181d1c; --fg:#e8ecea; --muted:#9aa5a1; --line:#2b3331; --grid:#262d2b; --axis:#454e4b;
+  --copper:#e8783e; --copper-soft:#3a2418; --patina:#4fb8a5; --usd:#338ced; --down:#519ced; --up:#e8783e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:grid;gap:10px;border-bottom:3px solid var(--copper);padding-bottom:20px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--patina);display:flex;flex-wrap:wrap;gap:6px 18px}
+h1{font:800 clamp(28px,5vw,44px)/1.05 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 span{color:var(--copper)}
+.dek{margin:0;color:var(--muted);max-width:68ch;font-size:16px}
+h2{font:700 13px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--surface);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.kpi b{font:700 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.kpi .up{color:var(--copper)}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);padding:18px 18px 12px}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:6px}
+figcaption strong{font:700 16px/1.3 var(--display)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--copper);vertical-align:middle;margin-right:6px}
+.legend i.ma{border-top:2px dashed var(--muted)}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:11px var(--mono);fill:var(--muted)}
+.chart .ann{fill:var(--fg);font:500 11px var(--body)}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);font:12px/1.4 var(--mono);padding:6px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-110%)}
+.src{font-size:12px;color:var(--muted);margin-top:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px}
+.insights{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.insights li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline}
+.tag{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--patina);border:1px solid var(--patina);padding:4px 6px;text-align:center;border-radius:3px}
+.insights p,.outlook p{margin:0}
+.outlook{background:var(--surface);border:1px solid var(--line);padding:18px 20px;display:grid;gap:12px;align-content:start}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 0;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right;font-family:var(--mono)}
+th{font-weight:600;color:var(--muted);font-size:12px}
+.risks{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px}
+.risks div{display:grid;gap:4px}
+.risks b{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.risks .u b{color:var(--copper)} .risks .d b{color:var(--down)}
+.risks ul{margin:0;padding-left:16px}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
+footer ol{margin:0;padding-left:18px;display:grid;gap:3px}
+footer a{color:var(--patina)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media (max-width:600px){.chart text{font-size:24px}.chart .ann{font-size:24px}.chart .ann.minor{display:none}}
+.nw{white-space:nowrap}
+@media (max-width:420px){.insights li{grid-template-columns:1fr;gap:4px}.tag{justify-self:start}.risks{grid-template-columns:1fr}}
+@media print{.tip{display:none}.files{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow"><span>Metals price trend review</span><span>Cu · LME-grade copper</span><span>Data to Sep 2026 · market notes to 26 Nov 2026</span></div>
+  <h1>Copper: from a <span>$7,500</span> trough to record highs, then a 20% shakeout</h1>
+  <p class="dek">Monthly copper prices from January 2022 to September 2026, read against mine supply, Chinese and energy-transition demand, the US dollar and interest rates. Built in Python and Excel from IMF and Federal Reserve data, with desktop research on the market drivers.</p>
+</header>
+
+<section class="kpis" aria-label="Key figures">
+  <div class="kpi"><b class="up">+48%</b><span>Jan 2022 to Sep 2026 ($9,782 to $14,473/t), 8.8% a year</span></div>
+  <div class="kpi"><b>$14,473</b><span>Sep 2026 monthly average, highest in the series</span></div>
+  <div class="kpi"><b>−26%</b><span>Largest drawdown, Mar to Jul 2022 ($10,231 to $7,545)</span></div>
+  <div class="kpi"><b>−0.53</b><span>Correlation of monthly copper returns with the broad US dollar</span></div>
+</section>
+
+<figure>
+  <figcaption><strong>Copper price, USD per tonne (monthly average)</strong>
+    <span class="legend"><span><i></i>Copper</span><span><i class="ma"></i>12-month average</span></span></figcaption>
+  <div class="chart" id="chart"></div>
+  <div class="src">Source: IMF Primary Commodity Prices (FRED series PCOPPUSDM). Hover or tap for monthly values.</div>
+</figure>
+
+<div class="cols">
+  <section>
+    <h2>Key insights</h2>
+    <ul class="insights">
+      <li><span class="tag">Macro</span><p><strong>Rates and the dollar set the floor in 2022 to 2024.</strong> As the Fed lifted rates from 0.08% to 5.33% and the dollar index hit 127.5 (Oct 2022), copper fell 26% in four months and then traded in a $7,900 to $9,000 range through 2023. Monthly copper returns move against the dollar (correlation −0.53; a 1% dollar rise lines up with about a 2% copper fall).</p></li>
+      <li><span class="tag">Supply</span><p><strong>Mine disruptions turned a range into a bull market.</strong> After Cobre Panama closed (late 2023), the Kamoa-Kakula and Grasberg incidents in 2025 removed about 600 kt of expected 2026 output, roughly 2.5% of world mine supply. ICSG data show world mine output down 0.9% in Jan to Aug 2026, with Indonesian concentrate down 29%.</p></li>
+      <li><span class="tag">Demand</span><p><strong>China stayed tight even as prices rose.</strong> Shanghai exchange stocks fell to their lowest since early 2024 and the Yangshan import premium hit records in November 2026. Smelter margins are squeezed, with spot treatment charges near <span class="nw">−$300/t</span>, which signals a shortage of concentrate rather than of demand.</p></li>
+      <li><span class="tag">Policy</span><p><strong>US tariff risk pulled metal into America.</strong> The threat of a Section 232 tariff on refined copper drew stocks to the US (Comex inventories near 732 kt), lifting Comex over London by more than $700/t in August 2026. When tariff odds faded after the 3 November elections, that premium flipped to a discount.</p></li>
+      <li><span class="tag">Relative</span><p><strong>Copper beat aluminium by a wide margin.</strong> The copper-to-aluminium price ratio rose from 3.3 to 4.4. Aluminium is up only 9% over the period, which points to copper-specific supply tightness rather than a broad metals rally.</p></li>
+    </ul>
+  </section>
+
+  <section class="outlook">
+    <h2>Short outlook</h2>
+    <p>The rally has cracked. LME copper fell to about <strong>$11,860/t on 24 November</strong>, roughly 20% below the September peak, on fading tariff odds, a firmer dollar and talk of a December Fed hike. ICSG expects a refined surplus of about 104 kt in 2026, widening to 368 kt in 2027, while the market outside the US is still short.</p>
+    <p><strong>View:</strong> prices stay high by historical standards but more volatile, with published forecasts for 2027 spanning roughly $12,900 to $15,400/t.</p>
+    <table>
+      <thead><tr><th>Published forecast</th><th>USD/t</th></tr></thead>
+      <tbody>
+        <tr><td>World Bank (Oct), 2027 avg</td><td>13,000</td></tr>
+        <tr><td>BMI/Fitch (5 Nov), 2027</td><td>12,900</td></tr>
+        <tr><td>Goldman Sachs (20 Oct), 2027 avg</td><td>15,400</td></tr>
+        <tr><td>Morgan Stanley (2 Nov), Q4 2026 avg</td><td>14,800</td></tr>
+      </tbody>
+    </table>
+    <div class="risks">
+      <div class="u"><b>Upside</b><ul><li>Slow Grasberg recovery (full run-rate late 2027)</li><li>China restocking from very low stocks</li><li>Grid and EV demand</li></ul></div>
+      <div class="d"><b>Downside</b><ul><li>Fed hike and a stronger dollar</li><li>US stockpile flows back to the world market</li><li>Refined surplus in 2027</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div><strong>Method.</strong> 57 monthly observations (Jan 2022 to Sep 2026, the latest on FRED at 27 Nov 2026). Python (pandas, matplotlib) computes returns, 12-month averages, drawdowns, volatility (16.6% annualised) and correlations with the dollar, the fed funds rate and aluminium. Results are in an Excel workbook with live formulas and charts. October and November 2026 levels come from market reports, not the monthly series.</div>
+  <ol>
+    <li>IMF Primary Commodity Prices: copper and aluminium, via FRED (PCOPPUSDM, PALUMUSDM)</li>
+    <li>Federal Reserve: Nominal Broad US Dollar Index (DTWEXBGS) and Effective Federal Funds Rate (FEDFUNDS), via FRED</li>
+    <li><a href="https://www.miningweekly.com/article/icsg-sees-global-refined-copper-surplus-widening-in-2027-2026-10-15">Mining Weekly, ICSG forecast, 15 Oct 2026</a></li>
+    <li><a href="https://copper.com.au/news/mining/copper-weekly-brief-to-12-november-2026/">Copper Weekly Brief to 12 Nov 2026</a> (ICSG mine data, stocks, premiums, forecast table)</li>
+    <li><a href="https://investinglive.com/commodities/copper-sends-two-signals-a-20-slide-on-the-lme-record-premiums-in-china/">investingLive, 24 Nov 2026</a> (LME slide, China premiums)</li>
+    <li><a href="https://www.scrapmonster.com/news/copper/copper-hits-all-time-high-2026-9-23/100077">ScrapMonster, 23 Sep 2026</a> (record high, Sprott supply estimates, tariff proposal)</li>
+    <li><a href="https://www.mining.com/coppers-tight-supply-and-tariff-risks-set-for-a-volatile-2026/">Mining.com, 2026 outlook</a> (2025 disruptions, US stock build)</li>
+  </ol>
+  <div class="files">Project files: <a href="docs/Copper_Market_Review.pdf">PDF version</a> · <a href="Copper_Price_Trend_Review_2022_2026.xlsx">Excel workbook</a> · <a href="copper_analysis.py">Python script</a> · <a href="data/monthly_raw.csv">Dataset (CSV)</a></div>
+</footer>
+</div>
+
+<script>
+(function(){
+const D={"d":["2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"cu":[9782,9943,10231,10174,9395,9068,7545,7991,7746,7651,8050,8371,9007,8937,8856,8809,8243,8397,8477,8348,8277,7941,8190,8408,8351,8305,8693,9446,10117,9648,9385,8981,9259,9534,9076,8910,8977,9331,9736,9173,9531,9835,9771,9672,9995,10740,10812,11791,12987,12951,12529,12891,13512,13552,13543,14331,14473]};
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const lab=s=>M[+s.slice(5)-1]+" "+s.slice(0,4);
+const n=D.cu.length, ma=D.cu.map((_,i)=>i<11?null:D.cu.slice(i-11,i+1).reduce((a,b)=>a+b)/12);
+const W=900,H=380,L=52,R=16,T=24,B=28, y0=7000,y1=15000;
+const x=i=>L+i*(W-L-R)/(n-1), y=v=>T+(y1-v)*(H-T-B)/(y1-y0);
+const ns="http://www.w3.org/2000/svg", el=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const box=document.getElementById("chart");
+const svg=document.createElementNS(ns,"svg"); svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("role","img");
+svg.setAttribute("aria-label","Line chart of monthly copper prices from January 2022 to September 2026, falling to 7,545 dollars in July 2022 and rising to a record 14,473 dollars in September 2026");
+box.appendChild(svg);
+for(let v=8000;v<=14000;v+=2000){el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--grid)"});const t=el("text",{x:L-8,y:y(v)+4,"text-anchor":"end"});t.textContent=v.toLocaleString("en-US");}
+el("line",{x1:L,x2:W-R,y1:H-B,y2:H-B,stroke:"var(--axis)"});
+D.d.forEach((d,i)=>{if(d.endsWith("-01")){el("line",{x1:x(i),x2:x(i),y1:H-B,y2:H-B+5,stroke:"var(--axis)"});const t=el("text",{x:x(i),y:H-8,"text-anchor":"middle"});t.textContent=d.slice(0,4);}});
+const path=(arr)=>arr.map((v,i)=>v==null?"":(arr[i-1]==null?"M":"L")+x(i).toFixed(1)+","+y(v).toFixed(1)).join("");
+el("path",{d:path(D.cu)+`L${x(n-1)},${H-B}L${x(0)},${H-B}Z`,fill:"var(--copper-soft)",opacity:".55"});
+el("path",{d:path(ma),fill:"none",stroke:"var(--muted)","stroke-width":1.5,"stroke-dasharray":"5 4"});
+el("path",{d:path(D.cu),fill:"none",stroke:"var(--copper)","stroke-width":2.5,"stroke-linejoin":"round"});
+[[2,"War spike",-14,"middle"],[6,"Fed hikes, China lockdowns",22,"start"],[28,"Comex squeeze",-14,"middle"],[44,"Grasberg mud rush",-16,"end"],[56,"Record $14,473",-14,"end"]].forEach(([i,t,dy,a])=>{
+  el("circle",{cx:x(i),cy:y(D.cu[i]),r:4.5,fill:"var(--copper)",stroke:"var(--surface)","stroke-width":2});
+  const tx=el("text",{x:x(i)+(a==="start"?6:a==="end"?2:0),y:y(D.cu[i])+dy,"text-anchor":a,class:i===56?"ann":"ann minor"});tx.textContent=t;});
+const cross=el("line",{y1:T,y2:H-B,stroke:"var(--axis)",visibility:"hidden"});
+const dot=el("circle",{r:5,fill:"var(--copper)",stroke:"var(--surface)","stroke-width":2,visibility:"hidden"});
+const tip=document.createElement("div");tip.className="tip";tip.hidden=true;box.appendChild(tip);
+const hit=el("rect",{x:L,y:T,width:W-L-R,height:H-T-B,fill:"transparent"});
+function show(ev){const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((px-L)/(W-L-R)*(n-1))));
+  cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");
+  dot.setAttribute("cx",x(i));dot.setAttribute("cy",y(D.cu[i]));dot.setAttribute("visibility","visible");
+  tip.hidden=false;tip.textContent=`${lab(D.d[i])}  $${D.cu[i].toLocaleString("en-US")}/t`+(ma[i]?`  ·  12m avg $${Math.round(ma[i]).toLocaleString("en-US")}`:"");
+  tip.style.left=(x(i)*r.width/W)+"px";tip.style.top=(y(D.cu[i])*r.height/H)+"px";}
+function hide(){cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden");tip.hidden=true;}
+hit.addEventListener("pointermove",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",hide);
+})();
+</script>
+
+</body>
+</html>
